@@ -103,12 +103,20 @@ Invoke-PS2EXE .\DeployDuo.ps1 .\DeployDuo.exe -noConsole -requireAdmin -DPIAware
 `-noConsole` is required: the script writes nothing to the console streams and never calls `Read-Host` or a message box,
 so PS2EXE doesn't pop dialogs. Keep the script name `DeployDuo.ps1`; git history carries the versions.
 
+## Non-domain PCs (RMM deployment)
+
+PCs that aren't on a domain can't use the GPO. [`RMM-Deployment/Install-DuoWinLogon.ps1`](RMM-Deployment/) is an
+RMM script (written for Atera, run as SYSTEM) that installs the latest Duo Windows Logon with the same settings as the
+GPO: fail open, Duo at logon and UAC elevation, and the `DuoCredProv` registry key locked to SYSTEM and Administrators.
+It takes `IKEY`, `SKEY` and `HOST` as RMM script variables. See [`RMM-Deployment/README.md`](RMM-Deployment/README.md).
+
 ## Repo contents
 
 - `DeployDuo.ps1`: the tool.
 - `DeployDuo.exe`: compiled build of `DeployDuo.ps1`.
 - `DUO_Windows_Login_GPO.zip`: GPO backup the tool downloads and imports at runtime. The tool pulls it from this repo,
   so don't rename or move it.
+- `RMM-Deployment/`: RMM script and notes for installing Duo Windows Logon on non-domain PCs.
 
 ## License
 
